@@ -155,7 +155,7 @@ namespace ecs
         constexpr static void
         passEventToSystem(System& system, const Event& event)
         {
-            if constexpr (Callable<System, Event>)
+            if constexpr (IsCallableWithEvent<System, Event>)
             {
                 system(event);
             }

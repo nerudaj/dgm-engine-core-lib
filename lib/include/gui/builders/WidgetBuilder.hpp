@@ -89,7 +89,7 @@ public:
         std::function<void(void)> onClick,
         const Sizer& sizer,
         GuiAudioInterface& audioPlayer,
-        WidgetOptions options = WidgetOptions {});
+        const WidgetOptions& options = WidgetOptions {});
 
     // Create a button that can fit inside an option row
     [[nodiscard]] static tgui::Button::Ptr createRowButton(
@@ -97,18 +97,18 @@ public:
         std::function<void(void)> onClick,
         const Sizer& sizer,
         GuiAudioInterface& audioPlayer,
-        WidgetOptions options = WidgetOptions {});
+        const WidgetOptions& options = WidgetOptions {});
 
     [[nodiscard]] static tgui::Button::Ptr createTexturedButton(
         const tgui::Texture& texture,
         std::function<void(void)> onClick,
         GuiAudioInterface& audioPlayer,
-        WidgetOptions options = WidgetOptions {});
+        const WidgetOptions& options = WidgetOptions {});
 
     [[nodiscard]] static tgui::CheckBox::Ptr createCheckbox(
         bool checked,
         std::function<void(bool)> onChange,
-        WidgetOptions options = {});
+        const WidgetOptions& options = {});
 
     [[nodiscard]] static tgui::Container::Ptr createSlider(
         float value,
@@ -116,28 +116,28 @@ public:
         Gui& gui,
         const Sizer& sizer,
         const SliderProperties& properties = {},
-        WidgetOptions options = {});
+        const WidgetOptions& options = {});
 
     [[nodiscard]] static tgui::ComboBox::Ptr createDropdown(
         const std::vector<std::string>& items,
         const std::string& selected,
         std::function<void(std::size_t)> onSelect,
         const Sizer& sizer,
-        WidgetOptions options = {});
+        const WidgetOptions& options = {});
 
     [[nodiscard]] static tgui::EditBox::Ptr createTextInput(
         const std::string& initialValue,
         std::function<void(tgui::String)> onChange,
         const Sizer& sizer,
         const std::string& regexValidator = "",
-        WidgetOptions options = {});
+        const WidgetOptions& options = {});
 
     template<std::integral Number>
     [[nodiscard]] static tgui::EditBox::Ptr createNumericInput(
         Number value,
         std::function<void(Number)> onChange,
         const std::string& validator = getUnsignedNumericValidator(),
-        WidgetOptions options = {})
+        const WidgetOptions& options = {})
     {
         return createTextInput(
             std::to_string(value),
@@ -158,7 +158,7 @@ public:
         std::function<void(const tgui::String&)> onTabChange,
         const Sizer& sizer,
         GuiAudioInterface& audioPlayer,
-        WidgetOptions options = {});
+        const WidgetOptions& options = {});
 
     [[nodiscard]] static tgui::SeparatorLine::Ptr createSeparator();
 
@@ -178,7 +178,7 @@ public:
         std::function<void(std::size_t)> onSelect,
         const Sizer& sizer,
         GuiAudioInterface& player,
-        WidgetOptions options = {});
+        const WidgetOptions& options = {});
 
     [[nodiscard]] static constexpr std::string
     getUnsignedNumericValidator() noexcept

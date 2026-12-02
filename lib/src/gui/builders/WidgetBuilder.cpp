@@ -40,7 +40,7 @@ tgui::Button::Ptr WidgetBuilder::createButton(
     std::function<void(void)> onClick,
     const Sizer& sizer,
     GuiAudioInterface& player,
-    WidgetOptions options)
+    const WidgetOptions& options)
 {
     auto&& button = tgui::Button::create(label);
     button->onClick(
@@ -63,7 +63,7 @@ tgui::Button::Ptr WidgetBuilder::createButton(
     std::function<void(void)> onClick,
     const Sizer& sizer,
     GuiAudioInterface& player,
-    WidgetOptions options)
+    const WidgetOptions& options)
 {
     auto&& button = createButton(label, onClick, sizer, player, options);
     button->setSize({ "90%", "90%" });
@@ -78,7 +78,7 @@ tgui::Button::Ptr WidgetBuilder::createButton(
     const tgui::Texture& texture,
     std::function<void(void)> onClick,
     GuiAudioInterface& player,
-    WidgetOptions options)
+    const WidgetOptions& options)
 {
     auto&& btn = tgui::Button::create();
     btn->getRenderer()->setBorders({ 0.f });
@@ -97,7 +97,7 @@ tgui::Button::Ptr WidgetBuilder::createButton(
 }
 
 tgui::CheckBox::Ptr WidgetBuilder::createCheckbox(
-    bool checked, std::function<void(bool)> onChange, WidgetOptions options)
+    bool checked, std::function<void(bool)> onChange, const WidgetOptions& options)
 {
     auto&& checkbox = tgui::CheckBox::create();
     checkbox->setSize({ "height", "parent.height" });
@@ -116,7 +116,7 @@ tgui::Container::Ptr WidgetBuilder::createSlider(
     Gui& gui,
     const Sizer& sizer,
     const SliderProperties& properties,
-    WidgetOptions options)
+    const WidgetOptions& options)
 {
     auto&& result = tgui::Group::create();
     const auto&& ID = randomString(16);
@@ -161,7 +161,7 @@ tgui::ComboBox::Ptr WidgetBuilder::createDropdown(
     const std::string& selected,
     std::function<void(std::size_t)> onSelect,
     const Sizer& sizer,
-    WidgetOptions options)
+    const WidgetOptions& options)
 {
     auto&& dropdown = tgui::ComboBox::create();
     dropdown->setSize("100%", "80%");
@@ -181,7 +181,7 @@ tgui::EditBox::Ptr WidgetBuilder::createTextInput(
     std::function<void(tgui::String)> onChange,
     const Sizer& sizer,
     const std::string& regexValidator,
-    WidgetOptions options)
+    const WidgetOptions& options)
 {
     auto&& box = tgui::EditBox::create();
     box->setSize("100%", "80%");
@@ -201,7 +201,7 @@ tgui::Tabs::Ptr WidgetBuilder::createTabs(
     std::function<void(const tgui::String&)> onTabChange,
     const Sizer& sizer,
     GuiAudioInterface& player,
-    WidgetOptions options)
+    const WidgetOptions& options)
 {
     auto&& tabs = tgui::Tabs::create();
     tabs->setSize({ "100%", "100%" });
@@ -281,7 +281,7 @@ tgui::Container::Ptr WidgetBuilder::createListChoice(
     std::function<void(std::size_t)> onSelect,
     const Sizer& sizer,
     GuiAudioInterface& player,
-    WidgetOptions options)
+    const WidgetOptions& options)
 {
     assert(items.size() > selectedIdx);
     assert(!items.empty());

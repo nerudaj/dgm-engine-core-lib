@@ -7,7 +7,7 @@ namespace ecs
 {
 
     template<class System, class Event>
-    concept Callable = requires(System&& object, const Event& e) {
+    concept IsCallableWithEvent = requires(System&& object, const Event& e) {
         { object(e) };
     };
 
@@ -31,8 +31,9 @@ namespace ecs
     /**
      * Static-type inheritance interface for ECS System objects.
      */
-    template<class System>
-    concept SystemType = std::is_move_constructible_v<System> && (IsFixedUpdateable<System> || IsUpdateable<System> || IsLateUpdateable<System>);
+    template<class System, class Event>
+    concept SystemType = std::is_move_constructible_v<System> 
+        && (IsFixedUpdateable<System> || IsUpdateable<System> || IsLateUpdateable<System>);
 
     /**
      * Dynamic-type inheritance interface for ECS System objects.
