@@ -78,6 +78,21 @@ public:
         tgui::Theme::setDefault(theme);
     }
 
+    void emulateMouseMove(
+        const sf::Vector2f& position, const sf::RenderWindow& window)
+    {
+#ifdef ANDROID
+        // Here's me hoping I can fool TGUI even without TouchBegan/Ended
+        gui.handleEvent(sf::Event::TouchMoved {
+            .finger = 1,
+            .position = sf::Vector2i(position),
+        });
+#else
+        // This causes sf::Event::MouseMoved to emit
+        sf::Mouse::setPosition(sf::Vector2i(position), window);
+#endif
+    }
+
     void emulateClick(const sf::Vector2f& position)
     {
         gui.handleEvent(sf::Event::MouseButtonPressed {
