@@ -12,12 +12,10 @@ namespace ecs
     };
 
     template<class System>
-    concept IsFixedUpdateable = requires(System&& object, const sf::Time& dt)
-    {
+    concept IsFixedUpdateable = requires(System&& object, const sf::Time& dt) {
         { object.fixedUpdate(dt) };
     };
 
-    
     template<class System>
     concept IsUpdateable = requires(System&& object, const dgm::Time& dt) {
         { object.update(dt) };
@@ -31,9 +29,10 @@ namespace ecs
     /**
      * Static-type inheritance interface for ECS System objects.
      */
-    template<class System, class Event>
-    concept SystemType = std::is_move_constructible_v<System> 
-        && (IsFixedUpdateable<System> || IsUpdateable<System> || IsLateUpdateable<System>);
+    template<class System>
+    concept SystemType = std::is_move_constructible_v<System>
+                         && (IsFixedUpdateable<System> || IsUpdateable<System>
+                             || IsLateUpdateable<System>);
 
     /**
      * Dynamic-type inheritance interface for ECS System objects.
