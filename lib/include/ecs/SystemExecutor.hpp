@@ -5,26 +5,6 @@
 #include <tuple>
 #include <type_traits>
 
-/*
-struct SystemA
-{
-    void operator()(const GameEvent&) {}
-    void update(float) {}
-};
-
-int main()
-{
-    auto&& executor = ecs::SystemExecutor{
-        std::type_identity<GameEvent>{},
-        std::type_identity<float>{},
-        SystemA()
-    };
-
-    executor.update(1/60.f);
-    std::visit(executor, event);
-}
-*/
-
 namespace ecs
 {
     /**
@@ -68,7 +48,7 @@ namespace ecs
          */
         void setFixedUpdateRate(const unsigned fps)
         {
-            fixedUpdateLength = sf::seconds(1.f / fps);
+            fixedUpdateLength = dgm::Time(sf::seconds(1.f / fps));
             fixedUpdateAccumulator = sf::Time::Zero;
         }
 
@@ -91,13 +71,13 @@ namespace ecs
         constexpr void update(const dgm::Time& dt)
         {
             fixedUpdateAccumulator += dt.getElapsed();
-            while (fixedUpdateAccumulator > fixedUpdateLength)
+            while (fixedUpdateAccumulator > fixedUpdateLength.getElapsed())
             {
                 std::apply(
-                    [this, sdt = fixedUpdateLength](auto&... systems)
-                    { (runFixedUpdate(systems, sdt), ...); },
+                    [fdt = fixedUpdateLength](auto&... systems)
+                    { (runFixedUpdate(systems, fdt), ...); },
                     systems);
-                fixedUpdateAccumulator -= fixedUpdateLength;
+                fixedUpdateAccumulator -= fixedUpdateLength.getElapsed();
             }
 
             std::apply(
@@ -124,7 +104,7 @@ namespace ecs
     private:
         template<SystemType System>
         constexpr static void
-        runFixedUpdate(System& system, const sf::Time& time)
+        runFixedUpdate(System& system, const dgm::Time& time)
         {
             if constexpr (IsFixedUpdateable<System>)
             {
@@ -163,7 +143,7 @@ namespace ecs
 
     private:
         sf::Time fixedUpdateAccumulator = sf::Time::Zero;
-        sf::Time fixedUpdateLength = sf::Time::Zero;
+        dgm::Time fixedUpdateLength = dgm::Time();
         std::tuple<Systems...> systems;
     };
 } // namespace ecs

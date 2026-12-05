@@ -12,7 +12,7 @@ namespace ecs
     };
 
     template<class System>
-    concept IsFixedUpdateable = requires(System&& object, const sf::Time& dt) {
+    concept IsFixedUpdateable = requires(System&& object, const dgm::Time& dt) {
         { object.fixedUpdate(dt) };
     };
 
