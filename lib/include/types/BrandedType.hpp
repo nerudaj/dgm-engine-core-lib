@@ -4,10 +4,7 @@ template<class T, class Parameter>
 class BrandedType
 {
 public:
-    template<class = std::enable_if<std::is_default_constructible_v<T>>>
-    BrandedType() : value(T {})
-    {
-    }
+    BrandedType() : value(T {}) {}
 
     explicit constexpr BrandedType(const T& value) : value(value) {}
 
