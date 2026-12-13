@@ -17,6 +17,8 @@ struct [[nodiscard]] ModalBuilderOptions final
     tgui::Padding bodyPadding = {};
     std::optional<std::string> bodyPanelClass = std::nullopt;
     std::optional<std::string> navbarPanelClass = std::nullopt;
+    tgui::HorizontalAlignment bottomButtonsAlignment =
+        tgui::HorizontalAlignment::Right;
 };
 
 namespace detail
@@ -145,7 +147,7 @@ namespace detail
 
             TguiHelper::alignInParent(
                 growLayout,
-                tgui::HorizontalAlignment::Right,
+                context.options.bottomButtonsAlignment,
                 tgui::VerticalAlignment::Center);
 
             bottomNavbar->add(growLayout);
