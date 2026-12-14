@@ -82,8 +82,15 @@ public:
         const sf::Vector2f& position, const sf::RenderWindow& window)
     {
 #ifdef ANDROID
-        // Here's me hoping I can fool TGUI even without TouchBegan/Ended
+        gui.handleEvent(sf::Event::TouchBegan {
+            .finger = 1,
+            .position = sf::Vector2i(position),
+        });
         gui.handleEvent(sf::Event::TouchMoved {
+            .finger = 1,
+            .position = sf::Vector2i(position),
+        });
+        gui.handleEvent(sf::Event::TouchEnded {
             .finger = 1,
             .position = sf::Vector2i(position),
         });
