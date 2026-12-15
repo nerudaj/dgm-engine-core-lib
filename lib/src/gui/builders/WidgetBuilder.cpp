@@ -300,7 +300,7 @@ tgui::Container::Ptr WidgetBuilder::createListChoice(
 
     auto&& hbox = tgui::HorizontalLayout::create();
 
-    const bool enableButtons = items.size() > 1u;
+    const bool enableButtons = items.size() > 1u && options.enabled;
 
     auto&& leftButton = createButton(
         "<",
