@@ -14,6 +14,7 @@ struct [[nodiscard]] ModalBuilderOptions final
     tgui::Layout2d modalSize = { "100%", "100%" };
     tgui::Color titleBarColor = tgui::Color::Black;
     bool bodyScrollable = false;
+    bool positionLocked = true;
     tgui::Padding bodyPadding = {};
     std::optional<std::string> bodyPanelClass = std::nullopt;
     std::optional<std::string> navbarPanelClass = std::nullopt;
@@ -188,6 +189,8 @@ public:
 
         modal->setSize(options.modalSize);
         modal->setTitleTextSize(deps.sizer.getBaseFontSize());
+        modal->setResizable(false);
+        modal->setPositionLocked(options.positionLocked);
         TguiHelper::centerInParent(modal);
         modal->getRenderer()->setTitleBarColor(options.titleBarColor);
         modal->getRenderer()->setTitleBarHeight(
