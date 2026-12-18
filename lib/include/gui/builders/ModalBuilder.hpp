@@ -51,10 +51,13 @@ namespace detail
         ModalBuilderWithContent<StringId>& withBottomButton(
             StringId label,
             std::function<void(void)> onClick,
-            WidgetOptions options = {})
+            WidgetOptions options = {},
+            const float buttonWidthFactor = 4.f)
         {
             auto&& wrapper = tgui::Group::create(
-                { context.deps.sizer.getBaseContainerHeight() * 4, "100%" });
+                { context.deps.sizer.getBaseContainerHeight()
+                      * buttonWidthFactor,
+                  "100%" });
 
             auto&& button = WidgetBuilder::createRowButton(
                 context.deps.strings.getString(label),

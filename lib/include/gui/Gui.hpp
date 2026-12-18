@@ -90,10 +90,8 @@ public:
             .finger = 1,
             .position = sf::Vector2i(position),
         });
-        gui.handleEvent(sf::Event::TouchEnded {
-            .finger = 1,
-            .position = sf::Vector2i(position),
-        });
+        // NOTE: TouchEnded must not be emitted, as it would
+        // trigger a click
 #else
         // This causes sf::Event::MouseMoved to emit
         sf::Mouse::setPosition(sf::Vector2i(position), window);
